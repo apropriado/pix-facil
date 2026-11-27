@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pix Fácil | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <main class="dashboard-container">
+
+        <!-- CABEÇALHO -->
+        <header class="topbar">
+            <div class="logo dashboard-logo">
+                <h1>Pix <span>Fácil</span></h1>
+                <p>Painel de pagamentos</p>
+            </div>
+
+            <button type="button" id="btnSair" class="btn-sair">
+                Sair da conta
+            </button>
+        </header>
+
+        <!-- BOAS-VINDAS -->
+        <section class="welcome-section">
+            <div>
+                <span class="section-eyebrow">VISÃO GERAL</span>
+                <h2>Bem-vindo ao Pix Fácil!</h2>
+                <p>Gerencie suas cobranças e acompanhe seus recebimentos.</p>
+            </div>
+        </section>
+
+        <!-- CONTROLE DE CAIXA -->
+        <section class="painel-card controle-caixa">
+
+            <div class="painel-heading">
+                <div>
+                    <span class="section-eyebrow">OPERAÇÃO DIÁRIA</span>
+                    <h2>Controle de caixa</h2>
+                </div>
+
+                <span class="painel-icon">R$</span>
+            </div>
+
+            <div class="caixa-informacoes">
+                <p>
+                    Situação atual:
+                    <strong id="caixaStatus">Verificando...</strong>
+                </p>
+
+                <p id="caixaDetalhes" class="painel-description">
+                    Consultando informações do caixa...
+                </p>
+            </div>
+
+            <div class="caixa-acoes">
+
+                <button
+                    type="button"
+                    id="btnAbrirCaixa"
+                    class="btn-primary"
+                    hidden
+                >
+                    Abrir caixa
+                </button>
+
+                <button
+                    type="button"
+                    id="btnFecharCaixa"
+                    class="btn-secondary"
+                    hidden
+                >
+                    Fechar caixa
+                </button>
+
+            </div>
+
+            <p id="mensagemCaixa" class="mensagem"></p>
+
+        </section>
+
+        <!-- RESUMO FINANCEIRO -->
+        <section class="resumo-cards">
+
+            <article class="resumo-card">
+                <span class="resumo-icon">R$</span>
+                <div>
+                    <h3>Total recebido</h3>
+                    <p id="totalRecebido">R$ 0,00</p>
+                </div>
+            </article>
+
+            <article class="resumo-card">
+                <span class="resumo-icon pendente-icon">!</span>
+                <div>
+                    <h3>Cobranças pendentes</h3>
+                    <p id="totalPendente">0</p>
+                </div>
+            </article>
+
+            <article class="resumo-card">
+                <span class="resumo-icon vendas-icon">#</span>
+                <div>
+                    <h3>Total de vendas</h3>
+                    <p id="totalVendas">0</p>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ÁREA DE OPERAÇÕES -->
+        <section class="operacoes-grid">
+
+            <!-- CONFIGURAÇÃO PIX -->
+            <article class="painel-card">
+
+                <div class="painel-heading">
+                    <div>
+                        <span class="section-eyebrow">CONFIGURAÇÃO</span>
+                        <h2>Minha chave Pix</h2>
+                    </div>
+                    <span class="painel-icon">✦</span>
+                </div>
+
+                <p class="painel-description">
+                    Configure o e-mail que receberá os pagamentos.
+                </p>
+
+                <div class="input-group">
+                    <label for="chavePix">Chave Pix (e-mail)</label>
+
+                    <input
+                        type="email"
+                        id="chavePix"
+                        placeholder="Ex: contato@email.com"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    id="btnSalvarChavePix"
+                    class="btn-primary"
+                >
+                    Salvar chave Pix
+                </button>
+
+                <p id="mensagemPix" class="mensagem"></p>
+                <p id="chavePixAtual" class="chave-atual"></p>
+
+            </article>
+
+            <!-- NOVA COBRANÇA -->
+            <article class="painel-card">
+
+                <div class="painel-heading">
+                    <div>
+                        <span class="section-eyebrow">RECEBIMENTOS</span>
+                        <h2>Nova cobrança</h2>
+                    </div>
+                    <span class="painel-icon">＋</span>
+                </div>
+
+                <p class="painel-description">
+                    Informe o valor e gere um pagamento Pix.
+                </p>
+
+                <div class="input-group">
+                    <label for="valorCobranca">Valor da cobrança (R$)</label>
+
+                    <input
+                        type="number"
+                        id="valorCobranca"
+                        placeholder="Ex: 50.00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="descricaoCobranca">Descrição</label>
+
+                    <input
+                        type="text"
+                        id="descricaoCobranca"
+                        placeholder="Ex: Venda de produto"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    id="btnCriarCobranca"
+                    class="btn-primary"
+                >
+                    Gerar cobrança
+                </button>
+
+                <p id="mensagemCobranca" class="mensagem"></p>
+
+            </article>
+
+        </section>
+
+        <!-- HISTÓRICO DE COBRANÇAS -->
+        <section class="historico-section">
+
+            <div class="historico-heading">
+                <div>
+                    <span class="section-eyebrow">MOVIMENTAÇÕES</span>
+                    <h2>Histórico de cobranças</h2>
+                    <p>Acompanhe suas cobranças e seus respectivos status.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <p>Carregando cobranças...</p>
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO DE CAIXAS -->
+            <section class="dashboard-section historico-caixas">
+        <div id="listaHistoricoCaixas" class="lista-historico-caixas">
+        <p>Carregando histórico de caixas...</p>
+        </div>
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer class="dashboard-footer">
+            <p>Pix Fácil · Painel de pagamentos</p>
+        </footer>
+
+    </main>
+
+    <!-- JANELA MODAL DO QR CODE -->
+    <div
+        id="resultadoPix"
+        class="modal-pix"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalPix"
+        hidden
+    >
+
+        <div class="modal-pix-conteudo">
+
+            <button
+                type="button"
+                id="btnFecharPix"
+                class="btn-fechar-modal"
+                aria-label="Fechar janela"
+            >
+                &times;
+            </button>
+
+            <div class="resultado-heading">
+                <span class="section-eyebrow">PAGAMENTO</span>
+                <h2 id="tituloModalPix">Pagamento Pix</h2>
+                <p>Escaneie o QR Code usando o aplicativo do seu banco.</p>
+            </div>
+
+            <div class="modal-detalhes">
+                <p id="valorModalPix" class="valor-modal-pix"></p>
+                <p id="descricaoModalPix" class="descricao-modal-pix"></p>
+            </div>
+
+            <div class="qrcode-container">
+                <img
+                    id="imagemQRCode"
+                    alt="QR Code Pix da cobrança"
+                    width="250"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="codigoPix">Pix Copia e Cola</label>
+
+                <textarea
+                    id="codigoPix"
+                    rows="4"
+                    readonly
+                ></textarea>
+            </div>
+
+            <button
+                type="button"
+                id="btnCopiarPix"
+                class="btn-secondary"
+            >
+                Copiar código Pix
+            </button>
+
+            <p id="mensagemCopiarPix" class="mensagem"></p>
+
+            <div class="modal-acoes">
+                <button
+                    type="button"
+                    id="btnModalRecebido"
+                    class="btn-primary"
+                >
+                    Marcar como recebido
+                </button>
+
+                <button
+                    type="button"
+                    id="btnModalCancelar"
+                    class="btn-secondary"
+                >
+                    Cancelar cobrança
+                </button>
+            </div>
+
+            <button
+                type="button"
+                id="btnFecharPixRodape"
+                class="btn-fechar-rodape"
+            >
+                Fechar
+            </button>
+
+        </div>
+    </div>
+
+
+<!-- JANELA MODAL DO RELATÓRIO -->
+<div
+    id="modalRelatorioCaixa"
+    class="modal-relatorio"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloRelatorioCaixa"
+    hidden
+>
+    <div class="modal-relatorio-conteudo">
+
+        <button
+            type="button"
+            id="btnFecharRelatorio"
+            class="btn-fechar-modal"
+            aria-label="Fechar relatório"
+        >
+            &times;
+        </button>
+
+        <div class="resultado-heading">
+            <span class="section-eyebrow">PRESTAÇÃO DE CONTAS</span>
+            <h2 id="tituloRelatorioCaixa">Relatório do caixa</h2>
+            <p>Resumo completo das movimentações deste período.</p>
+        </div>
+
+        <div id="conteudoRelatorioCaixa">
+            <p>Selecione um caixa para visualizar o relatório.</p>
+        </div>
+
+        <div class="modal-relatorio-acoes">
+            <button
+                type="button"
+                id="btnImprimirRelatorio"
+                class="btn-primary"
+            >
+                Imprimir relatório
+            </button>
+
+            <button
+                type="button"
+                id="btnFecharRelatorioRodape"
+                class="btn-secondary"
+            >
+                Fechar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
