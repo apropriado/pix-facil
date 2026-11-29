@@ -4,6 +4,10 @@
 
 O Pix Fácil é uma aplicação web desenvolvida para facilitar o controle de cobranças e pagamentos via Pix. A plataforma permite que vendedores gerem cobranças com QR Code, acompanhem o status das vendas e organizem suas movimentações por meio de um sistema de controle de caixa.
 
+## Prévia da aplicação
+
+![Dashboard do Pix Fácil](<Dashboard%20Pix%20Fácil%20em%20Neon%20Verde.png>)
+
 ## Funcionalidades
 
 - Cadastro e autenticação de vendedores.
